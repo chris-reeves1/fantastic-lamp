@@ -7,30 +7,44 @@ stages {
 
         stage("Security Scan") {
             steps {
-                
+                sh "trivy fs --format json -o trivy-report.json ."
             } 
+            post {
+                always {
+                    // Archive the Trivy report
+                    archiveArtifacts artifacts: 'trivy-report.json', onlyIfSuccessful: true
+                }
+            }
         }
 
         stage('Build') {
             steps {
-             
+             sh 'docker build -t flask-app .'
             }
         }
 
         stage('Deploy') {
             steps {
-                
+                sh 'docker run -d -p 80:5500 --name flask-app  flask-app:latest'
             }
         }
 
         stage('Execute Tests') {
             steps {
-                
+                script {
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                        sh '''
+                            python3 -m venv .venv
+                            . .venv/bin/activate
+                            pip install -r requirements.txt
+                            python3 -m unittest discover -s tests .
+                            deactivate
+                        '''
             }
         }
         stage('Push') {
             steps {
-                
+                //
             }
         }
     }
