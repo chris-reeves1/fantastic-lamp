@@ -13,7 +13,12 @@ pipeline{
                 retry(2)
             }
             steps{
-                sh "mkdir test || true"
+                sh """
+                    if [ ! -d test] then
+                    mkdir test
+                    else
+                        echo "not built"
+                """
             }
         }
         stage("Add a file to directory"){
