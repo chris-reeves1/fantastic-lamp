@@ -3,7 +3,7 @@ pipeline{
     stages {
         stage("Init") {
             steps {
-                docker rm -f flask-app 2>/dev/null || true
+                sh "docker rm -f flask-app 2>/dev/null || true"
             }
         }
 
