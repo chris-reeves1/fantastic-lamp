@@ -18,6 +18,7 @@ pipeline{
                     mkdir test
                     else
                         echo "not built"
+                        fi
                 """
             }
         }
