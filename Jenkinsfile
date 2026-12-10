@@ -1,57 +1,56 @@
-pipeline{
+pipeline {
     agent any
+
     stages {
-        stage("Init") {
+        stage('Init') {
             steps {
-                sh "docker rm -f flask-app 2>/dev/null || true"
+                sh 'docker rm -f flask-app 2>/dev/null || true'
             }
         }
 
-        stage("Security Scan") {
+        stage('Security Scan') {
             steps {
-                sh "trivy fs --format json -o trivy-report.json ."
-            } 
+                sh 'trivy fs --format json -o trivy-report.json .'
+            }
             post {
                 always {
-                    // Archive the Trivy report
-                    archiveArtifacts artifacts: 'trivy-report.json', onlyIfSuccessful: true
+                    archiveArtifacts artifacts: 'trivy-report.json',
+                                     allowEmptyArchive: true
                 }
             }
         }
 
         stage('Build') {
             steps {
-             sh 'docker build -t flask-app .'
+                sh 'docker build -t flask-app:latest .'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'docker run -d -p 80:5500 --name flask-app  flask-app:latest'
+                sh 'docker run -d -p 80:5500 --name flask-app flask-app:latest'
             }
         }
 
         stage('Execute Tests') {
             steps {
-                script {
-                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                        sh '''
-                            python3 -m venv .venv
-                            . .venv/bin/activate
-                            pip install -r requirements.txt
-                            python3 -m unittest discover -s tests .
-                            deactivate
-                        '''
+                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                    sh '''
+                        python3 -m venv .venv
+                        . .venv/bin/activate
+                        pip install -r requirements.txt
+                        python3 -m unittest discover -s tests
+                        deactivate
+                    '''
+                }
             }
         }
-            }
+
         stage('Push') {
             steps {
-                //
+                echo 'Push stage not yet implemented'
             }
         }
-    }
-}
     }
 }
 
