@@ -13,7 +13,7 @@ pipeline{
                 retry(2)
             }
             steps{
-                sh "mkdir test"
+                sh "mkdir test || true"
             }
         }
         stage("Add a file to directory"){
