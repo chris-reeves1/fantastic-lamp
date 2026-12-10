@@ -59,24 +59,24 @@ pipeline{
 
 
 
-TODO:
+// TODO:
 
-set up repo - dockerfile, jenkinsfile, app.py, reqs.txt
-set up job in jenkins.
+// set up repo - dockerfile, jenkinsfile, app.py, reqs.txt
+// set up job in jenkins.
 
-any ec2 set up thats needed. 
+// any ec2 set up thats needed. 
 
-jenkinsfile:
-Trivy fs scan archive the result.
+// jenkinsfile:
+// Trivy fs scan archive the result.
 
-build docker image
+// build docker image
 
-Trivy scan the image archive the result.
+// Trivy scan the image archive the result.
 
-run the container test it works in browser or with curl.
+// run the container test it works in browser or with curl.
 
-test - run 1 unit/int test and archive the result.
+// test - run 1 unit/int test and archive the result.
   
-push - tag and push + login with creds to your dockerhub registry. 
+// push - tag and push + login with creds to your dockerhub registry. 
 
-stretch tasks available if required. 
+// stretch tasks available if required. 
