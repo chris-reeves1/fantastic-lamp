@@ -1,38 +1,61 @@
-pipeline{
-    agent any
-    // environment{
-    //NGINX_IMAGE = "dfbdfbdfbdfbdfbbdf"}
-    // parameters{}
-    // options{
-    //    timestamps()
-    //    timeout()}
-
-    stages{
-        stage("make a directory"){
-            options{
-                retry(2)
-            }
-            steps{
-                sh """
-                    if [ ! -d test]; then
-                    mkdir test
-                    else
-                        echo "not built"
-                        fi
-                """
+stages {
+        stage("Init") {
+            steps {
+                
             }
         }
-        stage("Add a file to directory"){
-            steps{
-                sh "touch test/file1.txt"
+
+        stage("Security Scan") {
+            steps {
+            } 
+        }
+
+        stage('Build') {
+            steps {
+             
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                
+            }
+        }
+
+        stage('Execute Tests') {
+            steps {
+                
+            }
+        }
+        stage('Push') {
+            steps {
+                
             }
         }
     }
-    post {
-        always{
-            archiveArtifacts artifacts: 'test/file1.txt', allowEmptyArchive: true
-        }
-    }
 
-}
+  
 
+
+
+TODO:
+
+set up repo - dockerfile, jenkinsfile, app.py, reqs.txt
+set up job in jenkins.
+
+any ec2 set up thats needed. 
+
+jenkinsfile:
+Trivy fs scan archive the result.
+
+build docker image
+
+Trivy scan the image archive the result.
+
+run the container test it works in browser or with curl.
+
+test - run 1 unit/int test and archive the result.
+  
+push - tag and push + login with creds to your dockerhub registry. 
+
+stretch tasks available if required. 
