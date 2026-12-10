@@ -1,4 +1,6 @@
-stages {
+pipeline{
+    agent any
+    stages {
         stage("Init") {
             steps {
                 docker rm -f flask-app 2>/dev/null || true
@@ -48,6 +50,10 @@ stages {
             }
         }
     }
+}
+    }
+}
+
 
   
 
